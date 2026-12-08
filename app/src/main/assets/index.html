@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meu Milhão</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+<header class="top">
+  <div class="brand">Meu <span>Milhão</span></div>
+  <button class="icon" id="menuBtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</header>
+<div class="monthbar" id="monthbar"><button class="circ" id="prevM" type="button" aria-label="Mês anterior">‹</button><div><b id="mLabel">&nbsp;</b><small id="mSub"></small></div><button class="circ" id="nextM" type="button" aria-label="Próximo mês">›</button></div>
+<div class="banner" id="broken" hidden>Não consegui ler seus dados salvos. Nada foi apagado e o app não vai gravar por cima. Restaure um backup pelo menu.</div>
+<main>
+
+<section class="view" id="v-inicio">
+  <div class="banner" id="bkBanner" hidden><span>Faz tempo que você não faz backup.</span><button class="lnk" type="button" data-act="backup">Fazer agora</button></div>
+  <div class="hero">
+    <div class="lbl">Total gasto no mês</div>
+    <div class="big num" id="hTotal">R$ 0,00</div>
+    <div class="pills">
+      <div class="pill"><small>Já pago</small><b class="num" id="hPaid">R$ 0,00</b></div>
+      <div class="pill"><small>A pagar</small><b class="num" id="hTopay">R$ 0,00</b></div>
+      <div class="pill"><small>Gastos</small><b id="hCount">0</b></div>
+    </div>
+  </div>
+  <button class="acct" type="button" data-act="saldo"><span><small id="accLbl">Saldo em conta hoje</small><b class="num" id="accBal">R$ 0,00</b><small id="accSub"></small></span><span class="lnk" aria-hidden="true">Ajustar</span></button>
+  <div class="stats">
+    <div class="stat"><small>Receitas</small><b class="num pos" id="sIn">R$ 0,00</b></div>
+    <div class="stat"><small>Guardado</small><b class="num" id="sSaved">R$ 0,00</b></div>
+    <div class="stat"><small>Resultado</small><b class="num" id="sRes">R$ 0,00</b></div>
+  </div>
+  <div class="quick" id="quick"></div>
+  <button class="mini" type="button" data-go="caixinha"><span><small id="miniLbl">Caixinha do milhão</small><b class="num" id="miniBal">R$ 0,00</b><small id="miniPct"></small></span><span class="arr" aria-hidden="true">›</span></button>
+  <h2>Por categoria <button class="lnk" type="button" data-act="limits">Limites</button></h2>
+  <div class="card" id="cats"></div>
+  <div id="upWrap" hidden><h2>Ainda a pagar</h2><ul class="list" id="up"></ul></div>
+  <h2>Últimos lançamentos <button class="lnk" type="button" data-go="extrato">Ver todos</button></h2>
+  <ul class="list" id="recent"></ul>
+</section>
+
+<section class="view" id="v-extrato" hidden>
+  <input class="search" id="q" type="search" placeholder="Buscar lançamento" aria-label="Buscar lançamento" autocomplete="off">
+  <div class="chips" id="flt"><button class="chip" type="button" data-f="todos">Todos</button><button class="chip" type="button" data-f="apagar">A pagar</button><button class="chip" type="button" data-f="pagos">Pagos</button><button class="chip" type="button" data-f="receitas">Receitas</button></div>
+  <p class="hint" id="lSum"></p>
+  <div id="lList"></div>
+</section>
+
+<section class="view" id="v-fixas" hidden>
+  <div class="stats two">
+    <div class="stat"><small>Despesas fixas por mês</small><b class="num" id="fOut">R$ 0,00</b></div>
+    <div class="stat"><small>Receitas fixas por mês</small><b class="num pos" id="fIn">R$ 0,00</b></div>
+  </div>
+  <h2>Contas que se repetem</h2>
+  <ul class="list" id="fList"></ul>
+  <div id="pWrap" hidden><h2>Parcelas em andamento</h2><ul class="list" id="pList"></ul></div>
+  <p class="hint" style="margin-top:14px">Contas fixas aparecem sozinhas todo mês como “a pagar”. Mudar o valor de uma fixa vale do mês atual em diante: os meses anteriores ficam como estavam.</p>
+</section>
+
+<section class="view" id="v-resumo" hidden>
+  <div class="monthbar"><button class="circ" id="prevY" type="button" aria-label="Ano anterior">‹</button><div><b id="yLabel">&nbsp;</b><small>resumo do ano</small></div><button class="circ" id="nextY" type="button" aria-label="Próximo ano">›</button></div>
+  <div class="card">
+    <div class="ych" id="yBars"></div>
+    <div class="leg" style="margin-top:12px"><span><i style="background:var(--g)"></i>Receitas</span><span><i style="background:var(--red)"></i>Despesas</span><span>Meses claros: previsto</span></div>
+  </div>
+  <div class="ms" id="yTot" style="margin-top:10px"></div>
+  <p class="hint" id="yAvg"></p>
+  <h2>Para onde foi o dinheiro</h2>
+  <div class="card" id="yCats"></div>
+</section>
+
+<section class="view" id="v-caixinha" hidden>
+  <div class="box">
+    <div class="lbl">Caixinha do milhão</div>
+    <div class="big num" id="bBal">R$ 0,00</div>
+    <div class="sub" id="bEarn"></div>
+    <div class="sub" id="bMonth"></div>
+    <div class="prog"><div class="bar"><i id="bBar" style="width:0"></i></div><div class="h"><span id="bPct"></span><span id="bLeft"></span></div></div>
+    <div class="bacts"><button class="btn" type="button" id="bIn">Guardar</button><button class="btn ghost" type="button" id="bOut">Resgatar</button></div>
+    <button class="lnk" type="button" data-act="boxadj" style="margin-top:6px">Ajustar ao saldo real do investimento</button>
+  </div>
+
+  <h2>Reserva de emergência <button class="lnk" type="button" data-act="cfg">Ajustar</button></h2>
+  <div class="card" id="resv"></div>
+
+  <h2><span>Até <span id="goalLbl">R$ 1 milhão</span></span> <button class="lnk" type="button" data-act="cfg">Ajustar meta</button></h2>
+  <div class="card">
+    <div class="seg" id="realSeg" style="margin-bottom:14px"><button type="button" data-real="0">Valor nominal</button><button type="button" data-real="1">Valor de hoje</button></div>
+    <p class="res" id="simRes"></p>
+    <p class="hint" id="simSub"></p>
+    <div class="fig"><svg id="chart" role="img" aria-label="Projeção da caixinha até a meta"></svg></div>
+    <div class="leg"><span><i style="background:var(--g)"></i>Com rendimento</span><span><i style="background:#8e8f8a"></i>Só o que você guardou</span></div>
+    <div style="margin-top:18px"><span class="hint lab">Quanto guardar por mês (R$)</span>
+      <div class="planrow"><input type="range" class="range" id="plan" min="0" max="10000" step="50" aria-label="Aporte mensal"><input class="inp" id="planIn" inputmode="decimal" aria-label="Aporte mensal em reais"></div></div>
+    <div style="margin-top:10px"><span class="hint lab">Aumentar o aporte todo ano</span>
+      <div class="chips" id="growChips"></div></div>
+  </div>
+  <h2>Marcos no caminho</h2>
+  <div class="ms" id="ms"></div>
+  <h2>Quanto guardar pra chegar em…</h2>
+  <div class="card" style="padding:6px 16px"><table class="need" id="need"></table></div>
+  <h2>Movimentações</h2>
+  <ul class="list" id="hist"></ul>
+  <p class="hint" style="margin-top:14px" id="bNote"></p>
+</section>
+</main>
+</div>
+
+<div class="cta" id="cta"><button type="button" id="ctaBtn">+ Novo gasto</button></div>
+<nav class="tabs" aria-label="Seções">
+  <a href="#inicio" data-t="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#extrato" data-t="extrato"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Extrato</a>
+  <a href="#fixas" data-t="fixas"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Fixas</a>
+  <a href="#resumo" data-t="resumo"><svg viewBox="0 0 24 24"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>Resumo</a>
+  <a href="#caixinha" data-t="caixinha"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Caixinha</a>
+</nav>
+<div class="sheet-wrap" id="sheet" hidden><div class="scrim" id="scrim"></div><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
